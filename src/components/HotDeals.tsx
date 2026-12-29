@@ -66,7 +66,7 @@ const HotDealCard = ({ product, index }: HotDealCardProps) => {
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.2 }}
-      className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900/50 to-transparent backdrop-blur-sm border border-teal-500/20">
+      className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B1120]/75 to-slate-950/50 backdrop-blur-md border border-indigo-500/20 hover:border-sky-400/40 transition-colors">
       {/* Discount Badge */}
       <div className="absolute top-4 right-4 z-10">
         <div className="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1">
@@ -81,13 +81,13 @@ const HotDealCard = ({ product, index }: HotDealCardProps) => {
             src={product.coverImage.url}
             alt={product.title}
             fill
-            className="object-cover transition-transform duration-500 bg-gradient-to-tr from-teal-500/30 to-blue-500/30 aspect-video"
+            className="object-cover transition-transform duration-500 bg-gradient-to-tr from-indigo-500/30 to-sky-500/30 aspect-video"
           />
           {/* <div className="absolute inset-0 bg-gradient-to-tr from-teal-500 to-blue-500 opacity-20" /> */}
         </div>
 
         <div className="mb-4">
-          <span className="text-sm text-teal-400 font-medium">
+          <span className="text-sm text-sky-400 font-medium">
             {getCategoryDisplayName(product.category)}
           </span>
           <h3 className="text-2xl font-bold text-white mb-2">{product.title}</h3>
@@ -106,7 +106,7 @@ const HotDealCard = ({ product, index }: HotDealCardProps) => {
         <div className="space-y-2 mb-6">
           {product.deliverables.slice(0, 5).map((deliverable, i) => (
             <div key={i} className="flex items-center gap-2">
-              <div className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-teal-500 to-blue-500" />
+              <div className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-indigo-400 to-sky-400" />
               <span className="text-sm text-gray-400">{deliverable}</span>
             </div>
           ))}
@@ -114,7 +114,7 @@ const HotDealCard = ({ product, index }: HotDealCardProps) => {
 
         <Link
           href={`/products/${product.seo?.slug || product._id}`}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-gradient-to-r from-teal-500 to-blue-500 hover:shadow-lg transition-all w-full justify-center">
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-500 text-white hover:shadow-lg hover:shadow-indigo-500/25 transition-all w-full justify-center">
           Get This Deal
           <ArrowRightIcon className="w-4 h-4" />
         </Link>
@@ -168,15 +168,15 @@ const HotDeals = () => {
 
   if (loading) {
     return (
-      <section className="relative overflow-hidden bg-black px-4 pt-12 pb-20 md:pt-14 md:pb-20">
-        <div className="absolute inset-0 bg-gradient-to-b from-black to-slate-900/50 pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(20,184,166,0.05)_0%,transparent_100%)]" />
+      <section className="relative overflow-hidden bg-[#030712] px-4 pt-12 pb-20 md:pt-14 md:pb-20">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#030712] to-[#070b1e]/60 pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.06)_0%,transparent_100%)]" />
         
         <div className="max-w-7xl mx-auto relative">
           <div className="text-center mb-16">
             <div className="flex items-center justify-center gap-2 mb-4">
               {/* <FireIcon className="w-8 h-8 text-red-500" /> */}
-              <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-500">
+              <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-indigo-400 to-violet-400">
                 Hot Deals
               </h2>
               {/* <FireIcon className="w-8 h-8 text-red-500" /> */}
@@ -209,9 +209,9 @@ const HotDeals = () => {
 
   if (error) {
     return (
-      <section className="relative overflow-hidden bg-black px-4 pt-12 pb-20 md:pt-14 md:pb-20">
-        <div className="absolute inset-0 bg-gradient-to-b from-black to-slate-900/50 pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(20,184,166,0.05)_0%,transparent_100%)]" />
+      <section className="relative overflow-hidden bg-[#030712] px-4 pt-12 pb-20 md:pt-14 md:pb-20">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#030712] to-[#070b1e]/60 pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.06)_0%,transparent_100%)]" />
         
         <div className="max-w-7xl mx-auto relative text-center">
           <div className="text-red-400 mb-4">
@@ -219,7 +219,7 @@ const HotDeals = () => {
           </div>
           <button 
             onClick={() => window.location.reload()}
-            className="px-6 py-3 bg-gradient-to-r from-teal-500 to-blue-500 rounded-full text-white font-semibold"
+            className="px-6 py-3 bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-500 rounded-full text-white font-semibold"
           >
             Try Again
           </button>
@@ -231,14 +231,14 @@ const HotDeals = () => {
   // If no products with discounts found
   if (products.length === 0) {
     return (
-      <section className="relative overflow-hidden bg-black px-4 pt-12 pb-20 md:pt-14 md:pb-20">
-        <div className="absolute inset-0 bg-gradient-to-b from-black to-slate-900/50 pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(20,184,166,0.05)_0%,transparent_100%)]" />
+      <section className="relative overflow-hidden bg-[#030712] px-4 pt-12 pb-20 md:pt-14 md:pb-20">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#030712] to-[#070b1e]/60 pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.06)_0%,transparent_100%)]" />
         
         <div className="max-w-7xl mx-auto relative text-center">
           <div className="flex items-center justify-center gap-2 mb-4">
             {/* <FireIcon className="w-8 h-8 text-red-500" /> */}
-            <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-500">
+            <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-indigo-400 to-violet-400">
               Hot Deals
             </h2>
             {/* <FireIcon className="w-8 h-8 text-red-500" /> */}
@@ -248,7 +248,7 @@ const HotDeals = () => {
           </p>
           <Link
             href="/marketplace"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-teal-500 to-blue-500 rounded-full text-white font-semibold hover:shadow-lg hover:shadow-teal-500/25 transition-all">
+            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-500 rounded-full text-white font-semibold hover:shadow-lg hover:shadow-indigo-500/25 transition-all">
             View All Products
             <ArrowRightIcon className="w-5 h-5" />
           </Link>
@@ -258,10 +258,10 @@ const HotDeals = () => {
   }
 
   return (
-    <section className="relative overflow-hidden bg-black px-4 pt-12 pb-20 md:pt-14 md:pb-20">
+    <section className="relative overflow-hidden bg-[#030712] px-4 pt-12 pb-20 md:pt-14 md:pb-20">
       {/* Background Elements */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black to-slate-900/50 pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(20,184,166,0.05)_0%,transparent_100%)]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#030712] to-[#070b1e]/60 pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.06)_0%,transparent_100%)]" />
 
       <div className="max-w-7xl mx-auto relative">
         <motion.div
@@ -271,7 +271,7 @@ const HotDeals = () => {
           className="text-center mb-16">
           <div className="flex items-center justify-center gap-2 mb-4">
             {/* <FireIcon className="w-8 h-8 text-red-500" /> */}
-            <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-500">
+            <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-indigo-400 to-violet-400">
               Hot Deals
             </h2>
             {/* <FireIcon className="w-8 h-8 text-red-500" /> */}
@@ -295,7 +295,7 @@ const HotDeals = () => {
           className="text-center mt-12">
           <Link
             href="/marketplace"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-teal-500 to-blue-500 rounded-full text-white font-semibold hover:shadow-lg hover:shadow-teal-500/25 transition-all">
+            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-500 rounded-full text-white font-semibold hover:shadow-lg hover:shadow-indigo-500/25 transition-all">
             View All Products
             <ArrowRightIcon className="w-5 h-5" />
           </Link>

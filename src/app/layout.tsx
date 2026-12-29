@@ -160,12 +160,12 @@ export const metadata: Metadata = {
     classification: 'Digital Marketplace',
     referrer: 'origin-when-cross-origin',
     other: {
-        'msapplication-TileColor': '#0f0f0f',
+        'msapplication-TileColor': '#030712',
         'mobile-web-app-capable': 'yes',
         'apple-mobile-web-app-capable': 'yes',
         'apple-mobile-web-app-title': 'DigiCraft Marketplace',
         'apple-mobile-web-app-status-bar-style': 'black',
-        'theme-color': '#0f0f0f',
+        'theme-color': '#030712',
         
         // WhatsApp specific optimizations
         'whatsapp:image': previewImage,
@@ -197,7 +197,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                     `}
                 </Script>
 
-                <meta name="theme-color" content="#0f0f0f" />
+                <meta name="theme-color" content="#030712" />
                 <meta name="apple-mobile-web-app-capable" content="yes" />
                 <meta name="apple-mobile-web-app-status-bar-style" content="black" />
                 <link rel="manifest" href="/manifest.json" />
@@ -240,7 +240,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <link rel="preload" href={previewImage} as="image" />
                 <link rel="preload" href={defaultOGImage} as="image" />
             </head>
-            <body className={`${inter.className} bg-[#0f0f0f] text-white`}>
+            <body className={`${inter.className} bg-[#030712] text-slate-50 antialiased`}>
                 {children}
                 <Toaster />
 

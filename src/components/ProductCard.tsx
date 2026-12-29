@@ -47,7 +47,7 @@ export default function ProductCard({ productId, plan }: ProductCardProps) {
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-[#1a2332]/40 backdrop-blur-xl border border-cyan-500/20 rounded-xl p-3 shadow-xl">
+                className="bg-[#0B1120]/60 backdrop-blur-xl border border-indigo-500/20 rounded-xl p-3 shadow-xl">
                 <div className="animate-pulse">
                     <div className="flex gap-3">
                         <div className="flex-1 space-y-2">
@@ -71,7 +71,7 @@ export default function ProductCard({ productId, plan }: ProductCardProps) {
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-[#1a2332]/40 backdrop-blur-xl border border-red-500/20 rounded-xl p-3 shadow-xl">
+                className="bg-[#0B1120]/60 backdrop-blur-xl border border-red-500/20 rounded-xl p-3 shadow-xl">
                 <div className="text-center text-red-400 text-xs">
                     {error || "Product not found"}
                 </div>
@@ -90,7 +90,7 @@ export default function ProductCard({ productId, plan }: ProductCardProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="bg-[#1a2332]/40 backdrop-blur-xl border border-cyan-500/20 rounded-xl p-0 shadow-xl hover:border-cyan-500/40 transition-all duration-300 overflow-hidden">
+            className="bg-[#0B1120]/60 backdrop-blur-xl border border-indigo-500/20 rounded-xl p-0 shadow-xl hover:border-sky-400/45 transition-all duration-300 overflow-hidden">
             <div className="flex gap-3 items-center overflow-hidden">
                 {/* Product Info - Left Side */}
                 <div className="flex-1 min-w-0 pl-3">

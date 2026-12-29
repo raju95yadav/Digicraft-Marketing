@@ -73,7 +73,7 @@ const Navbar = () => {
             animate={{ opacity: 1, y: 0 }}
             className={`fixed w-full z-50 transition-all duration-300 ${
                 isScrolled
-                    ? "bg-black/80 backdrop-blur-md py-2"
+                    ? "bg-[#030712]/80 backdrop-blur-md border-b border-indigo-500/15 py-2"
                     : "bg-transparent py-6"
             }`}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -153,16 +153,16 @@ const Navbar = () => {
                                 onClick={() => handleNavClick(item.path)}
                                 className={`relative group ${
                                     isActive(item.path)
-                                        ? "text-teal-400"
-                                        : "text-gray-300"
+                                        ? "text-sky-400"
+                                        : "text-slate-300"
                                 }`}>
                                 {item.name}
-                                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-teal-400 group-hover:w-full transition-all duration-300" />
+                                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-sky-400 group-hover:w-full transition-all duration-300" />
                             </Link>
                         ))}
                         <button
                             onClick={() => router.push("/contact")}
-                            className="cursor-pointer px-4 py-2 rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 hover:shadow-lg hover:shadow-teal-500/25 transition-all">
+                            className="cursor-pointer px-4 py-2 rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-500 text-white hover:shadow-lg hover:shadow-indigo-500/25 transition-all">
                             Let&apos;s Talk
                         </button>
                     </div>
@@ -201,7 +201,7 @@ const Navbar = () => {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-black/90 backdrop-blur-md">
+                        className="md:hidden bg-[#030712]/95 backdrop-blur-md border-b border-indigo-500/15">
                         <div className="px-4 py-6 space-y-4">
                             {navItems.map((item) => (
                                 <Link
@@ -210,9 +210,9 @@ const Navbar = () => {
                                     onClick={() => handleNavClick(item.path)}
                                     className={`block py-2 ${
                                         isActive(item.path)
-                                            ? "text-teal-400"
-                                            : "text-gray-300"
-                                    } hover:text-teal-400 transition-colors`}>
+                                            ? "text-sky-400"
+                                            : "text-slate-300"
+                                    } hover:text-sky-400 transition-colors`}>
                                     {item.name}
                                 </Link>
                             ))}
@@ -221,7 +221,7 @@ const Navbar = () => {
                                     setIsOpen(false);
                                     router.push("/contact");
                                 }}
-                                className="block w-full text-left py-2 text-teal-400 hover:text-teal-300 transition-colors">
+                                className="block w-full text-left py-2 text-sky-400 hover:text-sky-300 transition-colors">
                                 Let&apos;s Talk
                             </button>
                         </div>

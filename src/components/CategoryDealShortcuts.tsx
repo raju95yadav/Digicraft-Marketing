@@ -24,10 +24,10 @@ interface Category {
 
 /** Flat tiles — hover only shifts border/background (no transform). */
 const TILE_CLASS =
-    "group flex flex-col items-center justify-center gap-2 w-[7.25rem] sm:w-32 md:w-36 min-h-[5.5rem] rounded-2xl border border-teal-500/20 bg-slate-900/45 px-3 py-3 text-center shadow-black/20 transition-[border-color,background-color,box-shadow] duration-200 hover:border-teal-400/40 hover:bg-slate-800/65 hover:shadow-md hover:shadow-teal-900/20";
+    "group flex flex-col items-center justify-center gap-2 w-[7.25rem] sm:w-32 md:w-36 min-h-[5.5rem] rounded-2xl border border-indigo-500/20 bg-[#0B1120]/55 px-3 py-3 text-center shadow-black/20 transition-[border-color,background-color,box-shadow] duration-200 hover:border-sky-400/45 hover:bg-slate-900/75 hover:shadow-md hover:shadow-indigo-900/25";
 
 const ICON_CHIP_CLASS =
-    "flex h-11 w-11 items-center justify-center rounded-xl border border-teal-500/15 bg-teal-500/10 text-teal-300 transition-[background-color,border-color,color] duration-200 group-hover:border-teal-400/35 group-hover:bg-teal-500/20 group-hover:text-teal-100";
+    "flex h-11 w-11 items-center justify-center rounded-xl border border-indigo-500/20 bg-indigo-500/10 text-sky-300 transition-[background-color,border-color,color] duration-200 group-hover:border-sky-400/40 group-hover:bg-indigo-500/20 group-hover:text-sky-100";
 
 const LABEL_CLASS =
     "text-xs sm:text-sm font-semibold text-white/90 leading-tight line-clamp-2 transition-colors duration-200 group-hover:text-white";
@@ -99,17 +99,17 @@ export default function CategoryDealShortcuts() {
     if (!loading && categories.length === 0) return null;
 
     return (
-        <section className="relative overflow-hidden bg-black px-4 pt-8 pb-10 md:pt-10 md:pb-12">
-            {/* Same stack as Hot Deals — continuous with hero (black) and section below */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black" />
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(20,184,166,0.05)_0%,transparent_100%)]" />
+        <section className="relative overflow-hidden bg-[#030712] px-4 pt-8 pb-10 md:pt-10 md:pb-12">
+            {/* Same stack as Hot Deals — continuous with hero and section below */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#030712]" />
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.06)_0%,transparent_100%)]" />
 
             <div className="relative mx-auto max-w-7xl">
                 <div className="mb-8 text-center">
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-teal-400">
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-sky-400">
                         Shop by category
                     </p>
-                    <h2 className="bg-gradient-to-r from-teal-400 to-blue-500 bg-clip-text text-2xl font-bold text-transparent md:text-3xl">
+                    <h2 className="bg-gradient-to-r from-sky-400 via-indigo-400 to-violet-400 bg-clip-text text-2xl font-bold text-transparent md:text-3xl">
                         Jump into deals that fit you
                     </h2>
                     <p className="mx-auto mt-2 max-w-xl text-sm text-gray-400 md:text-base">
@@ -123,7 +123,7 @@ export default function CategoryDealShortcuts() {
                         {[1, 2, 3, 4, 5, 6].map((i) => (
                             <div
                                 key={i}
-                                className="h-24 w-28 rounded-2xl border border-teal-500/10 bg-slate-900/40"
+                                className="h-24 w-28 rounded-2xl border border-indigo-500/15 bg-[#0B1120]/45"
                             />
                         ))}
                     </div>

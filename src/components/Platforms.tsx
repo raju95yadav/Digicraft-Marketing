@@ -27,7 +27,7 @@ const platforms: {
         icon: GlobeAltIcon,
         description:
             "Responsive web apps that run smoothly in every browser, tuned for speed, SEO, and a polished user experience.",
-        color: "from-teal-500 to-cyan-500",
+        color: "from-sky-500 to-indigo-500",
     },
     {
         id: 2,
@@ -59,7 +59,7 @@ const platforms: {
         icon: DeviceTabletIcon,
         description:
             "iPhone and iPad apps aligned with Apple HIG, iCloud where it helps, and App Store–friendly release workflows.",
-        color: "from-violet-500 to-teal-500",
+        color: "from-violet-500 to-purple-500",
     },
     {
         id: 6,
@@ -67,7 +67,7 @@ const platforms: {
         icon: ComputerDesktopIcon,
         description:
             "Cross-platform desktop software for Windows, macOS, and Linux—with updates, system hooks, and offline-first when you need it.",
-        color: "from-teal-500 to-sky-500",
+        color: "from-indigo-500 to-sky-500",
     },
 ];
 
@@ -91,7 +91,7 @@ const PlatformCard = ({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-40px" }}
         transition={{ duration: 0.4, delay: index * 0.06 }}
-        className="group flex h-full w-full flex-col rounded-2xl border border-teal-500/20 bg-gradient-to-br from-slate-900/55 to-slate-900/25 p-5 shadow-black/10 transition-[border-color,background-color,box-shadow] duration-200 hover:border-teal-400/35 hover:bg-slate-800/40 hover:shadow-md hover:shadow-teal-900/15">
+        className="group flex h-full w-full flex-col rounded-2xl border border-indigo-500/20 bg-gradient-to-br from-[#0B1120]/70 to-slate-950/40 p-5 shadow-black/10 transition-[border-color,background-color,box-shadow] duration-200 hover:border-sky-400/40 hover:bg-slate-900/60 hover:shadow-md hover:shadow-indigo-900/20">
         <div
             className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-r ${color} shadow-lg`}>
             <Icon className="h-6 w-6 text-white" />
@@ -147,8 +147,8 @@ const PLATFORM_GRID: {
 const Platforms = () => {
     return (
         <section className="relative overflow-hidden px-4 py-20">
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black to-slate-900/50" />
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(20,184,166,0.05)_0%,transparent_100%)]" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#030712] to-[#070b1e]/60" />
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.06)_0%,transparent_100%)]" />
 
             <div className="relative mx-auto max-w-7xl">
                 {/* One grid: heading at (1,1) = top-left; cards form the stair; gaps = empty cells */}
@@ -159,7 +159,7 @@ const Platforms = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.45 }}
                         className="lg:col-start-1 lg:row-start-1 lg:self-start lg:pr-2">
-                        <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-teal-400">
+                        <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-sky-400">
                             Ecosystem
                         </p>
                         <h2 className="mb-4 text-3xl font-bold leading-tight text-white md:text-4xl lg:text-[2.35rem] lg:leading-[1.15]">
@@ -193,7 +193,7 @@ const Platforms = () => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: 0.15 }}
                     className="mt-16 text-center">
-                    <div className="rounded-2xl border border-teal-500/20 bg-gradient-to-r from-slate-900/50 to-transparent p-8 backdrop-blur-sm">
+                    <div className="rounded-2xl border border-indigo-500/20 bg-gradient-to-r from-[#0B1120]/70 to-slate-950/40 p-8 backdrop-blur-md">
                         <h3 className="mb-4 text-2xl font-bold text-white">
                             Need a Custom Solution?
                         </h3>
@@ -207,14 +207,14 @@ const Platforms = () => {
                             <Link
                                 href={"https://www.digicraft.one/pricing"}
                                 target="_blank">
-                                <button className="cursor-pointer rounded-full bg-gradient-to-r from-teal-500 to-blue-500 px-8 py-4 font-semibold text-white transition-all hover:shadow-lg hover:shadow-teal-500/25">
+                                <button className="cursor-pointer rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-500 px-8 py-4 font-semibold text-white transition-all hover:shadow-lg hover:shadow-indigo-500/25">
                                     Get Custom Quote
                                 </button>
                             </Link>
                             <Link
                                 href={"https://www.digicraft.one/contact"}
                                 target="_blank">
-                                <button className="cursor-pointer rounded-full border border-teal-400 px-8 py-4 font-semibold text-teal-400 transition-all hover:bg-teal-500/10">
+                                <button className="cursor-pointer rounded-full border border-indigo-400/60 px-8 py-4 font-semibold text-sky-300 transition-all hover:bg-indigo-500/15 hover:border-sky-400">
                                     Schedule Consultation
                                 </button>
                             </Link>

@@ -1,5 +1,6 @@
 "use client";
 import Footer from "@/components/Footer";
+import HaloSearch from "@/components/HaloSearch";
 import Navbar from "@/components/Navbar";
 import { fetchAPI } from "@/lib/api";
 import { Product } from "@/lib/types";
@@ -10,7 +11,6 @@ import type {
 import {
     ArrowRightIcon,
     BookOpenIcon,
-    MagnifyingGlassIcon,
     PlayIcon,
 } from "@heroicons/react/24/outline";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -388,18 +388,13 @@ function MarketplaceInner() {
                         <div className="mb-8">
                             <div className="flex flex-col gap-4">
                                 {/* Search and Sort Row */}
-                                <div className="flex flex-col sm:flex-row gap-3">
+                                <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
                                     {/* Search */}
-                                    <div className="flex-1 relative">
-                                        <MagnifyingGlassIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-                                        <input
-                                            type="text"
+                                    <div className="flex-1">
+                                        <HaloSearch
                                             placeholder="Search products..."
                                             value={searchTerm}
-                                            onChange={(e) =>
-                                                setSearchTerm(e.target.value)
-                                            }
-                                            className="w-full pl-10 pr-4 py-2.5 bg-slate-900/50 border border-teal-500/20 rounded-lg text-white placeholder-gray-400 focus:border-teal-500/50 focus:outline-none text-sm"
+                                            onChange={setSearchTerm}
                                         />
                                     </div>
 
@@ -409,7 +404,7 @@ function MarketplaceInner() {
                                         onChange={(e) =>
                                             setSortBy(e.target.value)
                                         }
-                                        className="px-3 py-2.5 bg-slate-900/50 border border-teal-500/20 rounded-lg text-white focus:border-teal-500/50 focus:outline-none text-sm min-w-[140px]">
+                                        className="px-3 py-2.5 bg-[#060b18] border border-indigo-500/25 rounded-lg text-white focus:border-sky-400/60 focus:outline-none text-sm min-w-[140px]">
                                         <option value="newest">
                                             Newest First
                                         </option>

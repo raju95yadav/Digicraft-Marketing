@@ -3,9 +3,9 @@
 @import "tw-animate-css";
 
 :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 10, 10, 10;
-    --background-end-rgb: 0, 0, 0;
+    --foreground-rgb: 248, 250, 252;
+    --background-start-rgb: 3, 7, 18;
+    --background-end-rgb: 5, 8, 22;
 }
 
 body {
@@ -31,26 +31,55 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-    background: #0f0f0f;
+    background: #050816;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #3b3b3b;
+    background: #1e293b;
     border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #4C1D95;
+    background: #6366f1;
 }
 
 /* Custom utilities */
 .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-pink-500;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-indigo-400 to-violet-400;
 }
 
 .glass-effect {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    background: rgba(11, 17, 32, 0.55);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(99, 102, 241, 0.18);
+    box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.45);
+}
+
+@keyframes shimmer-slide {
+    to {
+        transform: translate(calc(100cqw - 100%), 0);
+    }
+}
+
+@keyframes spin-around {
+    0% {
+        transform: translateZ(0) rotate(0);
+    }
+    15%, 35% {
+        transform: translateZ(0) rotate(90deg);
+    }
+    65%, 85% {
+        transform: translateZ(0) rotate(270deg);
+    }
+    100% {
+        transform: translateZ(0) rotate(360deg);
+    }
+}
+
+.animate-shimmer-slide {
+    animation: shimmer-slide var(--speed) ease-in-out infinite alternate;
+}
+
+.animate-spin-around {
+    animation: spin-around calc(var(--speed) * 2) infinite linear;
 }
