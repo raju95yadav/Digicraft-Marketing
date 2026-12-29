@@ -88,7 +88,10 @@ const Navbar = () => {
                                 className="h-16 w-auto"
                             />
                         </Link>
-                        <div className="relative">
+                        <div
+                            className="relative"
+                            onMouseEnter={() => setIsDropdownOpen(true)}
+                            onMouseLeave={() => setIsDropdownOpen(false)}>
                             <div
                                 onClick={() =>
                                     setIsDropdownOpen((prev) => !prev)
@@ -97,48 +100,54 @@ const Navbar = () => {
                                 <button
                                     id="product-button"
                                     title="Others"
-                                    className="md:flex cursor-pointer hidden items-center justify-center gap-1 bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 py-1 px-3 rounded-full transition-all text-sm">
+                                    aria-expanded={isDropdownOpen}
+                                    className="md:flex cursor-pointer hidden items-center justify-center gap-1 bg-indigo-500/10 backdrop-blur-sm border border-indigo-400/25 text-slate-100 hover:bg-indigo-500/20 hover:border-sky-400/40 py-1 px-3 rounded-full transition-all text-sm">
                                     Others{" "}
-                                    {isDropdownOpen ? (
-                                        <ChevronDownIcon className="rotate-180 transition-transform duration-300" />
-                                    ) : (
-                                        <ChevronDownIcon className="transition-transform duration-300" />
-                                    )}
+                                    <ChevronDownIcon
+                                        className={`h-4 w-4 transition-transform duration-300 ${
+                                            isDropdownOpen ? "rotate-180" : ""
+                                        }`}
+                                    />
                                 </button>
                             </div>
 
                             {isDropdownOpen && (
                                 <div
                                     ref={dropdownRef}
-                                    className="absolute left-0 mt-2 w-44 rounded-md shadow-lg bg-black/90 backdrop-blur-md border border-white/20 z-50">
-                                    <ul className="py-1">
-                                        {productDropdownItems.map((item) => (
-                                            <li key={item.name}>
-                                                <a
-                                                    href={item.href}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="flex items-center gap-2 px-3 py-1.5 text-gray-300 hover:bg-white/10 hover:text-white transition-colors rounded mx-1"
-                                                    style={{
-                                                        minHeight: "36px",
-                                                    }}
-                                                    onClick={() =>
-                                                        setIsDropdownOpen(false)
-                                                    }>
-                                                    <img
-                                                        src={item.logo}
-                                                        alt={
-                                                            item.name + " logo"
-                                                        }
-                                                        className="w-5 h-5 object-contain"
-                                                    />
-                                                    <span className="text-sm font-medium">
-                                                        {item.name}
-                                                    </span>
-                                                </a>
-                                            </li>
-                                        ))}
-                                    </ul>
+                                    className="absolute left-0 top-full pt-2 w-48 z-50">
+                                    <div className="rounded-xl shadow-xl shadow-indigo-950/50 bg-[#0B1120]/95 backdrop-blur-md border border-indigo-500/25 overflow-hidden">
+                                        <ul className="py-1.5">
+                                            {productDropdownItems.map((item) => (
+                                                <li key={item.name}>
+                                                    <a
+                                                        href={item.href}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="flex items-center gap-2.5 px-3 py-2 text-slate-300 hover:bg-indigo-500/15 hover:text-sky-300 transition-colors rounded-lg mx-1"
+                                                        style={{
+                                                            minHeight: "36px",
+                                                        }}
+                                                        onClick={() =>
+                                                            setIsDropdownOpen(
+                                                                false
+                                                            )
+                                                        }>
+                                                        <img
+                                                            src={item.logo}
+                                                            alt={
+                                                                item.name +
+                                                                " logo"
+                                                            }
+                                                            className="w-5 h-5 object-contain"
+                                                        />
+                                                        <span className="text-sm font-medium">
+                                                            {item.name}
+                                                        </span>
+                                                    </a>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
                                 </div>
                             )}
                         </div>
