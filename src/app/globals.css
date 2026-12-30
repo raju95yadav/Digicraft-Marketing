@@ -83,3 +83,33 @@ body {
 .animate-spin-around {
     animation: spin-around calc(var(--speed) * 2) infinite linear;
 }
+
+@keyframes aurora {
+    from {
+        background-position: 50% 50%, 50% 50%;
+    }
+    to {
+        background-position: 350% 50%, 350% 50%;
+    }
+}
+
+@keyframes gradient-pan {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.animate-aurora {
+    animation: aurora 60s linear infinite;
+}
+
+.animate-gradient-pan {
+    background-size: 300% auto;
+    animation: gradient-pan 6s ease infinite;
+}
