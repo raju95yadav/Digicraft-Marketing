@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google'
 import "./globals.css";
 import { ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
+import FirebaseAnalytics from "@/components/FirebaseAnalytics";
 import Script from 'next/script'
 
 const inter = Inter({ subsets: ['latin'] })
@@ -243,6 +244,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <body className={`${inter.className} bg-[#030712] text-slate-50 antialiased`}>
                 {children}
                 <Toaster />
+                <FirebaseAnalytics />
 
                 {/* Structured Data for Marketplace */}
                 <Script
