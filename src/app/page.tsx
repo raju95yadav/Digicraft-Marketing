@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import HotDeals from "@/components/HotDeals";
 import Navbar from "@/components/Navbar";
+import NewsletterCTA from "@/components/NewsletterCTA";
 import Platforms from "@/components/Platforms";
 import Testimonials from "@/components/Testimonials";
 import TopPicks from "@/components/TopPicks";
@@ -55,6 +56,7 @@ export default function Home() {
                     <Platforms />
                     <Testimonials />
                     <TrustSection />
+                    <NewsletterCTA />
                     <Footer />
                 </div>
             </div>
