@@ -21,6 +21,7 @@ import {
     X,
 } from "lucide-react";
 import { useMarketplaceStore } from "@/lib/marketplaceStore";
+import CommandSearch, { openCommandSearch } from "@/components/CommandSearch";
 
 const navItems = [
     { name: "Home", path: "/" },
@@ -118,10 +119,6 @@ const Navbar = () => {
     >(null);
 
     const [searchQuery, setSearchQuery] = useState("");
-    const [isSearchFocused, setIsSearchFocused] = useState(false);
-    const [allProducts, setAllProducts] = useState<AutocompleteProduct[]>(
-        FALLBACK_SEARCH_ITEMS
-    );
     const [megaCategories, setMegaCategories] = useState<MegaCategory[]>(
         DEFAULT_MEGA_CATEGORIES
     );
@@ -255,22 +252,9 @@ const Navbar = () => {
         };
     }, [isOpen]);
 
-    const autocompleteResults = useMemo(() => {
-        const q = searchQuery.trim().toLowerCase();
-        if (!q) return allProducts.slice(0, 5);
-        return allProducts
-            .filter(
-                (item) =>
-                    item.title.toLowerCase().includes(q) ||
-                    (item.category && item.category.toLowerCase().includes(q))
-            )
-            .slice(0, 6);
-    }, [searchQuery, allProducts]);
-
     const handleSearchSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         const q = searchQuery.trim();
-        setIsSearchFocused(false);
         setIsOpen(false);
         router.push(q ? `/products?q=${encodeURIComponent(q)}` : "/products");
     };
@@ -537,91 +521,27 @@ const Navbar = () => {
 
                     {/* Right: Autocomplete Search + Wishlist + Cart + Auth */}
                     <div className="hidden md:flex items-center gap-2.5">
-                        {/* Search bar with autocomplete */}
+                        {/* Search bar trigger (opens CommandSearch with Ctrl+K) */}
                         <div
                             ref={searchWrapperRef}
                             className="relative w-48 lg:w-56"
                         >
-                            <form
-                                onSubmit={handleSearchSubmit}
-                                className="relative flex items-center"
+                            <button
+                                type="button"
+                                onClick={() => openCommandSearch()}
+                                aria-label="Open command search"
+                                className="flex h-9 w-full cursor-pointer items-center justify-between rounded-full border border-indigo-500/25 bg-[#0B1120]/75 px-3 text-xs text-slate-400 backdrop-blur-md transition-all hover:border-sky-400/50 hover:text-slate-200"
                             >
-                                <Search className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-sky-400/80" />
-                                <input
-                                    type="text"
-                                    value={searchQuery}
-                                    onFocus={() => setIsSearchFocused(true)}
-                                    onChange={(e) => {
-                                        setSearchQuery(e.target.value);
-                                        setIsSearchFocused(true);
-                                    }}
-                                    placeholder="Search assets..."
-                                    aria-label="Search products"
-                                    className="h-9 w-full rounded-full border border-indigo-500/25 bg-[#0B1120]/75 pl-8 pr-7 text-xs text-slate-100 placeholder-slate-400 backdrop-blur-md transition-all focus:border-sky-400/60 focus:outline-none focus:ring-1 focus:ring-sky-400/30"
-                                />
-                                {searchQuery && (
-                                    <button
-                                        type="button"
-                                        onClick={() => setSearchQuery("")}
-                                        aria-label="Clear search"
-                                        className="absolute right-2.5 text-slate-400 hover:text-white"
-                                    >
-                                        <X className="h-3 w-3" />
-                                    </button>
-                                )}
-                            </form>
-
-                            <AnimatePresence>
-                                {isSearchFocused &&
-                                    autocompleteResults.length > 0 && (
-                                        <motion.div
-                                            initial={{ opacity: 0, y: 6 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            exit={{ opacity: 0, y: 6 }}
-                                            transition={{ duration: 0.15 }}
-                                            className="absolute right-0 top-full mt-2 w-72 rounded-xl border border-indigo-500/25 bg-[#0B1120]/95 p-1.5 shadow-2xl shadow-indigo-950/70 backdrop-blur-xl z-50"
-                                        >
-                                            <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                                                Suggestions
-                                            </div>
-                                            {autocompleteResults.map((item) => (
-                                                <button
-                                                    key={item._id}
-                                                    type="button"
-                                                    onClick={() => {
-                                                        setIsSearchFocused(
-                                                            false
-                                                        );
-                                                        const target =
-                                                            item.slug ||
-                                                            item._id;
-                                                        const isFallback =
-                                                            FALLBACK_SEARCH_ITEMS.some(
-                                                                (f) =>
-                                                                    f._id ===
-                                                                    item._id
-                                                            );
-                                                        router.push(
-                                                            isFallback
-                                                                ? `/products?q=${encodeURIComponent(item.title)}`
-                                                                : `/products/${target}`
-                                                        );
-                                                    }}
-                                                    className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs text-slate-200 transition-colors hover:bg-indigo-500/15 hover:text-sky-300"
-                                                >
-                                                    <span className="truncate font-medium">
-                                                        {item.title}
-                                                    </span>
-                                                    {item.category && (
-                                                        <span className="ml-2 shrink-0 rounded bg-indigo-500/15 px-1.5 py-0.5 text-[10px] text-sky-300">
-                                                            {item.category}
-                                                        </span>
-                                                    )}
-                                                </button>
-                                            ))}
-                                        </motion.div>
-                                    )}
-                            </AnimatePresence>
+                                <span className="flex items-center gap-2 truncate">
+                                    <Search className="h-3.5 w-3.5 shrink-0 text-sky-400/80" />
+                                    <span className="truncate">
+                                        Search assets...
+                                    </span>
+                                </span>
+                                <kbd className="hidden lg:inline-flex shrink-0 items-center rounded border border-indigo-500/30 bg-indigo-500/10 px-1.5 py-0.5 text-[10px] font-medium text-sky-300">
+                                    Ctrl+K
+                                </kbd>
+                            </button>
                         </div>
 
                         {/* Wishlist & Cart Counters */}
@@ -906,6 +826,7 @@ const Navbar = () => {
                     </>
                 )}
             </AnimatePresence>
+            <CommandSearch />
         </motion.nav>
     );
 };
