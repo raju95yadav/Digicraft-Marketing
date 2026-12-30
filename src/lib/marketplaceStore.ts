@@ -56,6 +56,35 @@ export function useMarketplaceStore() {
         };
     }, [sync]);
 
+    const addToCart = useCallback((item: StoreItem) => {
+        const current = readStorage(CART_KEY);
+        const existing = current.find((c) => c.id === item.id);
+        if (existing) {
+            const next = current.map((c) =>
+                c.id === item.id
+                    ? { ...c, quantity: (c.quantity || 1) + 1 }
+                    : c
+            );
+            writeStorage(CART_KEY, next);
+        } else {
+            writeStorage(CART_KEY, [...current, { ...item, quantity: 1 }]);
+        }
+    }, []);
+
+    const toggleWishlist = useCallback((item: StoreItem): boolean => {
+        const current = readStorage(WISHLIST_KEY);
+        const exists = current.some((w) => w.id === item.id);
+        if (exists) {
+            writeStorage(
+                WISHLIST_KEY,
+                current.filter((w) => w.id !== item.id)
+            );
+            return false;
+        }
+        writeStorage(WISHLIST_KEY, [...current, item]);
+        return true;
+    }, []);
+
     const removeFromWishlist = useCallback((id: string) => {
         const next = readStorage(WISHLIST_KEY).filter((item) => item.id !== id);
         writeStorage(WISHLIST_KEY, next);
@@ -66,6 +95,11 @@ export function useMarketplaceStore() {
         writeStorage(CART_KEY, next);
     }, []);
 
+    const isInWishlist = useCallback(
+        (id: string) => wishlist.some((w) => w.id === id),
+        [wishlist]
+    );
+
     const cartCount = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
 
     return {
@@ -73,6 +107,9 @@ export function useMarketplaceStore() {
         wishlistCount: wishlist.length,
         cart,
         cartCount,
+        addToCart,
+        toggleWishlist,
+        isInWishlist,
         removeFromWishlist,
         removeFromCart,
     };
