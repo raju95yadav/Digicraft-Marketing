@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Platforms from "@/components/Platforms";
 import Testimonials from "@/components/Testimonials";
 import TopPicks from "@/components/TopPicks";
+import TrustSection from "@/components/TrustSection";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 const GradientOrbs = () => (
@@ -53,6 +54,7 @@ export default function Home() {
                     <TopPicks />
                     <Platforms />
                     <Testimonials />
+                    <TrustSection />
                     <Footer />
                 </div>
             </div>
